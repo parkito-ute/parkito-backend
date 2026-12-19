@@ -84,3 +84,129 @@ https://github.com/parkito-ute/parkito-frontend
 ---
 
 Desarrollado por el equipo de Parkito.
+
+
+## Configuración del entorno de desarrollo
+
+### Requisitos previos
+
+- Node.js 24.x
+- npm
+- Git
+- NVM (recomendado)
+
+### Tecnologías utilizadas
+
+| Tecnología | Versión |
+|---|---|
+| Node.js | 24.x |
+| NestJS | 11.x |
+| TypeScript | 5.9.3 |
+| Jest | 30.x |
+| npm | 11.x |
+
+### Instalación del proyecto
+
+Clonar el repositorio:
+
+```bash
+git clone git@github.com:parkito-ute/parkito-backend.git
+cd parkito-backend
+git switch develop
+```
+
+Configurar la versión de Node.js:
+
+```bash
+nvm install
+nvm use
+```
+
+Instalar las dependencias:
+
+```bash
+npm ci
+```
+
+### Variables de entorno
+
+Crear el archivo de configuración local:
+
+```bash
+cp .env.example .env
+```
+
+Variables iniciales:
+
+| Variable | Valor de desarrollo |
+|---|---|
+| PORT | 3000 |
+| NODE_ENV | development |
+| FRONTEND_URL | http://localhost:5173 |
+
+El archivo `.env` no debe subirse al repositorio.
+
+### Ejecutar el servidor
+
+```bash
+npm run start:dev
+```
+
+Endpoint principal:
+
+`http://localhost:3000/api`
+
+Respuesta esperada:
+
+```json
+{
+  "name": "Parkito API",
+  "version": "1.0.0",
+  "status": "online",
+  "message": "Bienvenido a la API de Parkito"
+}
+```
+
+### Comandos disponibles
+
+| Comando | Descripción |
+|---|---|
+| `npm run start` | Iniciar el servidor |
+| `npm run start:dev` | Iniciar en modo desarrollo |
+| `npm run build` | Compilar el proyecto |
+| `npm run start:prod` | Ejecutar la versión compilada |
+| `npm run test` | Ejecutar pruebas unitarias |
+| `npm run test:e2e` | Ejecutar pruebas de extremo a extremo |
+| `npm run test:cov` | Generar cobertura de pruebas |
+| `npx tsc --noEmit` | Verificar errores de TypeScript |
+| `npm audit` | Auditar dependencias |
+| `npm audit --omit=dev` | Auditar dependencias de producción |
+
+### Estado inicial del proyecto
+
+- [x] Configuración de NestJS.
+- [x] Configuración de TypeScript.
+- [x] Variables de entorno.
+- [x] Configuración de CORS.
+- [x] Validación global.
+- [x] Endpoint principal de Parkito API.
+- [x] Pruebas unitarias.
+- [x] Pruebas E2E.
+- [x] Compilación del proyecto.
+- [ ] Integración con base de datos relacional.
+- [ ] Integración con MongoDB.
+- [ ] Autenticación y autorización.
+- [ ] Desarrollo de módulos funcionales.
+
+### Seguridad y mantenimiento
+
+Auditoría inicial realizada el 19 de diciembre de 2026:
+
+- 0 vulnerabilidades detectadas en dependencias de producción.
+- 19 vulnerabilidades moderadas en dependencias de desarrollo.
+- 4 pruebas unitarias aprobadas.
+- 4 pruebas E2E aprobadas.
+
+Las vulnerabilidades de desarrollo quedan pendientes de actualización compatible. No ejecutar `npm audit fix --force` sin revisar previamente los cambios de versión y su impacto en el proyecto.
+
+El script de instalación de `@parcel/watcher` permanece sin aprobar mientras no sea necesario para el funcionamiento del entorno.
