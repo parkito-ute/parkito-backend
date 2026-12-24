@@ -143,8 +143,26 @@ Variables iniciales:
 | PORT | 3000 |
 | NODE_ENV | development |
 | FRONTEND_URL | http://localhost:5173 |
+| DB_HOST | localhost |
+| DB_PORT | 5432 |
+| DB_USER | Usuario de PostgreSQL (obligatoria) |
+| DB_PASSWORD | Clave de PostgreSQL (obligatoria) |
+| DB_NAME | parkito |
+
+PostgreSQL debe estar encendido y la base `DB_NAME` debe existir para iniciar el servidor y ejecutar las pruebas E2E.
 
 El archivo `.env` no debe subirse al repositorio.
+
+### Estructura del código
+
+| Ruta | Responsabilidad |
+|---|---|
+| `src/config` | Validación de variables de entorno |
+| `src/common` | Código compartido, como el filtro de errores |
+| `src/database` | Conexión a las bases de datos |
+| `src/<modulo>` | Módulo, controlador y servicio de cada funcionalidad |
+
+Todos los errores responden con `statusCode`, `message`, `path` y `timestamp`.
 
 ### Ejecutar el servidor
 
