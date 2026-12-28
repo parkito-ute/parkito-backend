@@ -4,7 +4,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ParqueaderosModule } from './parqueaderos/parqueaderos.module';
+import { HistorialReservasModule } from './historial-reservas/historial-reservas.module';
+import { RegistrosActividadModule } from './registros-actividad/registros-actividad.module';
+import { ResenasModule } from './resenas/resenas.module';
 
 @Module({
   imports: [
@@ -23,7 +25,9 @@ import { ParqueaderosModule } from './parqueaderos/parqueaderos.module';
         runtimeAdapters: { os },
       }),
     }),
-    ParqueaderosModule,
+    ResenasModule,
+    HistorialReservasModule,
+    RegistrosActividadModule,
   ],
   controllers: [AppController],
   providers: [AppService],

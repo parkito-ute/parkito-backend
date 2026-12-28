@@ -38,12 +38,14 @@ Este repositorio contiene la API REST, la lógica de negocio y la integración c
 
 ##  Bases de datos
 
-El proyecto contempla una arquitectura híbrida:
+El proyecto contempla una arquitectura híbrida sin duplicación de entidades:
 
-| Base de datos | Cantidad prevista |
-|---|---:|
-| Relacional | 15 tablas |
-| MongoDB | 5 colecciones |
+| Base de datos | Rol | Colecciones / tablas |
+|---|---|---|
+| PostgreSQL (principal) | Fuente única de verdad transaccional | Usuarios, roles, parqueaderos, espacios, horarios, tarifas, reservas y pagos |
+| MongoDB (complementaria) | Datos no duplicados y flexibles | `resenas`, `historial_reservas`, `registros_actividad` |
+
+Las referencias cruzadas desde MongoDB (`usuarioId`, `parqueaderoId`, `reservaId`, `entidadId`) usan los IDs numéricos enteros positivos de PostgreSQL.
 
 ## Organización de ramas
 
@@ -193,8 +195,8 @@ Respuesta esperada:
 - [x] Pruebas unitarias.
 - [x] Pruebas E2E.
 - [x] Compilación del proyecto.
-- [ ] Integración con base de datos relacional.
-- [ ] Integración con MongoDB.
+- [ ] Integración con base de datos relacional (PostgreSQL).
+- [x] Integración con MongoDB (`resenas`, `historial_reservas`, `registros_actividad` con IDs numéricos de PostgreSQL).
 - [ ] Autenticación y autorización.
 - [ ] Desarrollo de módulos funcionales.
 
