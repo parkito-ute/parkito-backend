@@ -148,8 +148,10 @@ Variables iniciales:
 | DB_USER | Usuario de PostgreSQL (obligatoria) |
 | DB_PASSWORD | Clave de PostgreSQL (obligatoria) |
 | DB_NAME | parkito |
+| MONGO_URI | mongodb://localhost:27017/parkito |
+| JWT_SECRET | Obligatoria, mínimo 32 caracteres. Generar con `openssl rand -hex 32` |
 
-PostgreSQL debe estar encendido y la base `DB_NAME` debe existir para iniciar el servidor y ejecutar las pruebas E2E.
+PostgreSQL y MongoDB deben estar encendidos y la base `DB_NAME` debe tener las tablas (`parkito.sql` y luego `database/002_rol_usuario.sql`) para iniciar el servidor y ejecutar las pruebas E2E.
 
 El archivo `.env` no debe subirse al repositorio.
 
@@ -185,6 +187,25 @@ Respuesta esperada:
 }
 ```
 
+### Endpoints de usuarios
+
+Las rutas con sesión requieren el encabezado `Authorization: Bearer <accessToken>`.
+
+| Método | Ruta | Sesión | Descripción |
+|---|---|---|---|
+| POST | `/api/auth/registro` | No | Crear cuenta (`nombre`, `apellido`, `correo`, `clave`, `telefono` y `rol` opcionales) |
+| POST | `/api/auth/login` | No | Iniciar sesión (`correo`, `clave`) |
+| GET, PATCH | `/api/usuarios/perfil` | Sí | Ver y editar el perfil propio |
+| GET | `/api/vehiculos/tipos` | Sí | Tipos de vehículo |
+| GET, POST | `/api/vehiculos` | Sí | Listar y registrar vehículos propios |
+| GET, PATCH, DELETE | `/api/vehiculos/:id` | Sí | Ver, editar y eliminar un vehículo propio |
+| GET | `/api/permisos` | Sí | Permisos y respuesta del usuario |
+| PUT | `/api/permisos/:id` | Sí | Responder un permiso (`concedido`) |
+
+Registro e inicio de sesión devuelven `accessToken` (dura 8 horas) y `usuario`. Los roles son `USUARIO` y `PROPIETARIO`.
+
+Para proteger una ruta: `@Autenticado()` pide sesión y `@Autenticado(Rol.PROPIETARIO)` pide también el rol.
+
 ### Comandos disponibles
 
 | Comando | Descripción |
@@ -211,9 +232,9 @@ Respuesta esperada:
 - [x] Pruebas unitarias.
 - [x] Pruebas E2E.
 - [x] Compilación del proyecto.
-- [ ] Integración con base de datos relacional.
+- [x] Integración con base de datos relacional.
 - [ ] Integración con MongoDB.
-- [ ] Autenticación y autorización.
+- [x] Autenticación y autorización.
 - [ ] Desarrollo de módulos funcionales.
 
 ### Seguridad y mantenimiento
