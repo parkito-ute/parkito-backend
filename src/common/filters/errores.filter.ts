@@ -19,6 +19,7 @@ export interface RespuestaError {
 // Codigos de PostgreSQL que corresponden a un conflicto con los datos
 const VALOR_DUPLICADO = '23505';
 const REFERENCIA_NO_VALIDA = '23503';
+const NUMERO_FUERA_DE_RANGO = '22003';
 const REGLA_DE_NEGOCIO = 'P0001'; // RAISE EXCEPTION en los triggers
 
 // Da el mismo formato a todos los errores de la API
@@ -62,6 +63,12 @@ export class ErroresFilter implements ExceptionFilter {
         return {
           statusCode,
           message: 'El registro esta relacionado con datos que no lo permiten',
+        };
+      }
+      if (code === NUMERO_FUERA_DE_RANGO) {
+        return {
+          statusCode: HttpStatus.BAD_REQUEST,
+          message: 'Un numero esta fuera del rango permitido',
         };
       }
       if (code === REGLA_DE_NEGOCIO) {

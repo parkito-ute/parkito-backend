@@ -5,6 +5,7 @@ import {
   IsString,
   Max,
   Min,
+  MinLength,
   validateSync,
 } from 'class-validator';
 
@@ -38,6 +39,15 @@ export class VariablesEntorno {
   @IsString()
   @IsNotEmpty()
   DB_NAME: string = 'parkito';
+
+  @IsString()
+  @IsNotEmpty()
+  MONGO_URI: string = 'mongodb://localhost:27017/parkito';
+
+  // Firma las sesiones: quien lo conozca puede hacerse pasar por cualquiera
+  @IsString()
+  @MinLength(32)
+  JWT_SECRET: string;
 }
 
 // Detiene el arranque con un mensaje claro si falta configuracion en .env
