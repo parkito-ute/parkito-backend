@@ -11,6 +11,7 @@ import { UsuarioActual } from '../auth/decorators/usuario-actual.decorator';
 import type { SesionUsuario } from '../auth/tokens.service';
 import { CrearReservaDto } from './dto/crear-reserva.dto';
 import { ReservasService } from './reservas.service';
+import { ExtenderReservaDto } from './dto/extender-reserva.dto';
 
 @Autenticado()
 @Controller('reservas')
@@ -33,5 +34,14 @@ export class ReservasController {
   @Post()
   crear(@UsuarioActual() sesion: SesionUsuario, @Body() dto: CrearReservaDto) {
     return this.reservasService.crear(sesion.idUsuario, dto);
+  }
+  
+  @Post(':id/extensiones')
+  extender(
+    @UsuarioActual() sesion: SesionUsuario,
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: ExtenderReservaDto,
+  ) {
+    return this.reservasService.extender(sesion.idUsuario, id, dto.minutos);
   }
 }

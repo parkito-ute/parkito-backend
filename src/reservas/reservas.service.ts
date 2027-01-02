@@ -33,6 +33,36 @@ export class ReservasService {
     return reserva;
   }
 
+    async extender(idUsuario: number, idReserva: number, minutos: number) {
+    const reserva = await this.obtener(idUsuario, idReserva);
+    if (!['RESERVADA', 'EN_USO'].includes(reserva.estado)) {
+      throw new ConflictException('La reserva ya no se puede extender');
+    }
+
+    try {
+      await this.reservas.query(
+        'INSERT INTO extension_reserva (id_reserva, minutos) VALUES ($1, $2)',
+        [idReserva, minutos],
+      );
+    } catch (error) {
+      // P0001: el trigger detecta un cruce con otra reserva
+      if (
+        error instanceof QueryFailedError &&
+        (error.driverError as { code?: string }).code === 'P0001'
+      ) {
+        throw new ConflictException(error.driverError.message);
+      }
+      throw error;
+    }
+
+    const [{ total }] = await this.reservas.query(
+      `SELECT SUM(minutos)::INT AS total
+         FROM extension_reserva WHERE id_reserva = $1`,
+      [idReserva],
+    );
+    const nuevoFin = new Date(reserva.finPrevisto.getTime() + total * 60_000);
+    return { idReserva, minutosExtendidos: total, nuevoFin };
+  }
   // La reserva pertenece al dueno del vehiculo
   private delUsuario(idUsuario: number) {
     return this.reservas.createQueryBuilder('reserva').where(
