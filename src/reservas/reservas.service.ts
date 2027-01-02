@@ -63,6 +63,30 @@ export class ReservasService {
     const nuevoFin = new Date(reserva.finPrevisto.getTime() + total * 60_000);
     return { idReserva, minutosExtendidos: total, nuevoFin };
   }
+    async registrarEntrada(idUsuario: number, idReserva: number) {
+    await this.obtener(idUsuario, idReserva);
+    // El estado va en la condicion para no registrar dos veces
+    const { affected } = await this.reservas.update(
+      { idReserva, estado: 'RESERVADA' },
+      { estado: 'EN_USO', horaEntrada: new Date() },
+    );
+    if (!affected) {
+      throw new ConflictException('La reserva no esta pendiente de entrada');
+    }
+    return this.obtener(idUsuario, idReserva);
+  }
+
+  async registrarSalida(idUsuario: number, idReserva: number) {
+    await this.obtener(idUsuario, idReserva);
+    const { affected } = await this.reservas.update(
+      { idReserva, estado: 'EN_USO' },
+      { estado: 'FINALIZADA', horaSalida: new Date() },
+    );
+    if (!affected) {
+      throw new ConflictException('La reserva no tiene una entrada activa');
+    }
+    return this.obtener(idUsuario, idReserva);
+  }
   // La reserva pertenece al dueno del vehiculo
   private delUsuario(idUsuario: number) {
     return this.reservas.createQueryBuilder('reserva').where(

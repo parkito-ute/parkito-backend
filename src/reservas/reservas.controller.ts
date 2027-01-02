@@ -44,4 +44,20 @@ export class ReservasController {
   ) {
     return this.reservasService.extender(sesion.idUsuario, id, dto.minutos);
   }
+  
+  @Post(':id/entrada')
+  entrada(
+    @UsuarioActual() sesion: SesionUsuario,
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    return this.reservasService.registrarEntrada(sesion.idUsuario, id);
+  }
+
+  @Post(':id/salida')
+  salida(
+    @UsuarioActual() sesion: SesionUsuario,
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    return this.reservasService.registrarSalida(sesion.idUsuario, id);
+  }
 }
