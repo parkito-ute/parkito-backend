@@ -17,6 +17,30 @@ export class ReservasService {
     private readonly reservas: Repository<Reserva>,
   ) {}
 
+    listar(idUsuario: number): Promise<Reserva[]> {
+    return this.delUsuario(idUsuario)
+      .orderBy('reserva.inicioPrevisto', 'DESC')
+      .getMany();
+  }
+
+  async obtener(idUsuario: number, idReserva: number): Promise<Reserva> {
+    const reserva = await this.delUsuario(idUsuario)
+      .andWhere('reserva.idReserva = :idReserva', { idReserva })
+      .getOne();
+    if (!reserva) {
+      throw new NotFoundException('La reserva no existe');
+    }
+    return reserva;
+  }
+
+  // La reserva pertenece al dueno del vehiculo
+  private delUsuario(idUsuario: number) {
+    return this.reservas.createQueryBuilder('reserva').where(
+      `reserva.id_vehiculo IN
+         (SELECT id_vehiculo FROM vehiculo WHERE id_usuario = :idUsuario)`,
+      { idUsuario },
+    );
+  }
    async crear(idUsuario: number, dto: CrearReservaDto): Promise<Reserva> {
     const inicio = new Date(dto.inicioPrevisto);
     const fin = new Date(dto.finPrevisto);

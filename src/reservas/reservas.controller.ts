@@ -1,4 +1,11 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+} from '@nestjs/common';
 import { Autenticado } from '../auth/decorators/autenticado.decorator';
 import { UsuarioActual } from '../auth/decorators/usuario-actual.decorator';
 import type { SesionUsuario } from '../auth/tokens.service';
@@ -10,11 +17,21 @@ import { ReservasService } from './reservas.service';
 export class ReservasController {
   constructor(private readonly reservasService: ReservasService) {}
 
-  @Post()
-  crear(
+  @Get()
+  listar(@UsuarioActual() sesion: SesionUsuario) {
+    return this.reservasService.listar(sesion.idUsuario);
+  }
+
+  @Get(':id')
+  obtener(
     @UsuarioActual() sesion: SesionUsuario,
-    @Body() dto: CrearReservaDto,
+    @Param('id', ParseIntPipe) id: number,
   ) {
+    return this.reservasService.obtener(sesion.idUsuario, id);
+  }
+
+  @Post()
+  crear(@UsuarioActual() sesion: SesionUsuario, @Body() dto: CrearReservaDto) {
     return this.reservasService.crear(sesion.idUsuario, dto);
   }
 }
