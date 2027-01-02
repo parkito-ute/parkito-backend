@@ -17,13 +17,21 @@ export class ReservasService {
     private readonly reservas: Repository<Reserva>,
   ) {}
 
-  async crear(dto: CrearReservaDto): Promise<Reserva> {
+   async crear(idUsuario: number, dto: CrearReservaDto): Promise<Reserva> {
     const inicio = new Date(dto.inicioPrevisto);
     const fin = new Date(dto.finPrevisto);
     if (fin <= inicio) {
       throw new BadRequestException('finPrevisto debe ser posterior al inicio');
     }
 
+        // Solo se puede reservar con un vehiculo propio
+    const propios: unknown[] = await this.reservas.query(
+      'SELECT 1 FROM vehiculo WHERE id_vehiculo = $1 AND id_usuario = $2',
+      [dto.idVehiculo, idUsuario],
+    );
+    if (propios.length === 0) {
+      throw new NotFoundException('El vehiculo no existe');
+    }
     // La tarifa depende del parqueadero del espacio y de su tipo de vehiculo
     const tarifas: { valor_hora: string }[] = await this.reservas.query(
       `SELECT t.valor_hora
